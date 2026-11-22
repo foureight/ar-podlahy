@@ -33,7 +33,7 @@ function limited(ip) {
 
 const LABELS = {
   jmeno: 'Jméno', prijmeni: 'Příjmení', telefon: 'Telefon', email: 'E-mail', misto: 'Místo', kraj: 'Kraj', lokalita: 'Lokalita',
-  plocha: 'Plocha', typ: 'Typ podlahy', schody: 'Schody', dvere: 'Dveře', chci: 'Chci',
+  plocha: 'Plocha', typ: 'Typ podlahy', schody: 'Schody', dvere: 'Dveře', zajem: 'Zájem o', chci: 'Chci',
   zprava: 'Zpráva', kalkulace: 'Kalkulace', zdroj: 'Zdroj', stranka: 'Stránka',
   souhlas_gdpr: 'Souhlas GDPR',
 };
