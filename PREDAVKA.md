@@ -34,3 +34,8 @@ Generátory stránek (pages.py, landing.py, landing_more.py, mobile.py, facts.py
 - Nasazení: GitHub Actions `.github/workflows/deploy.yml` po každém pushi na main (secret `ZEROPS_TOKEN`, variable `ZEROPS_API_SERVICE_ID`).
 - Formuláře → vlastní API `api/` (Zerops služba `api`, https://api-2f78-3000.prg1.zerops.app/poptavka), SMTP mail.hukot.net:587 STARTTLS, odesílá na poptavky@ar-podlahy.cz. Heslo `SMTP_PASS` nastavuje klient v Zerops (env secret služby api).
 - Generátory jsou v `tools/` (aktuální: client_1119.py = ceny a texty od klienta, llms.py, seo.py).
+
+## Stav k 27. 11. 2026 – vlastní nginx na službě web
+- `zerops.yml` → `web` používá `run.siteConfigPath: site.conf` místo `run.routing` (routing dělal substring match domén → nešlo přesměrovat bez www).
+- `site.conf` generuje `python3 tools/nginx_conf.py` ze `tools/redirects.json` (64 starých URL). Obsahuje: ar-podlahy.cz → https://www.ar-podlahy.cz (301), hlavičky, skutečné 404 se stránkou `site/404.html` (generuje `python3 tools/page404.py`, spouštět po každém buildu úvodní stránky).
+- Poptávky: formulář → API → poptavky@ar-podlahy.cz; kontaktní e-mail na webu info@ar-podlahy.cz; pole jméno, příjmení, telefon, e-mail, místo, kraj (povinná); e-mail obsahuje výpočet z kalkulačky.
