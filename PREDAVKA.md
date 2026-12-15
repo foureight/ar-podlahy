@@ -39,3 +39,8 @@ Generátory stránek (pages.py, landing.py, landing_more.py, mobile.py, facts.py
 - `zerops.yml` → `web` používá `run.siteConfigPath: site.conf` místo `run.routing` (routing dělal substring match domén → nešlo přesměrovat bez www).
 - `site.conf` generuje `python3 tools/nginx_conf.py` ze `tools/redirects.json` (64 starých URL). Obsahuje: ar-podlahy.cz → https://www.ar-podlahy.cz (301), hlavičky, skutečné 404 se stránkou `site/404.html` (generuje `python3 tools/page404.py`, spouštět po každém buildu úvodní stránky).
 - Poptávky: formulář → API → poptavky@ar-podlahy.cz; kontaktní e-mail na webu info@ar-podlahy.cz; pole jméno, příjmení, telefon, e-mail, místo, kraj (povinná); e-mail obsahuje výpočet z kalkulačky.
+
+## GA4 + cookie lišta (12/2026)
+- Google Analytics 4: účet „AR podlahy“, služba ar-podlahy.cz, měřicí ID `G-7GCE6M9ZCS` (správci: tforejt0048@gmail.com, nicneninemozne@gmail.com).
+- `site/consent.js` = cookie lišta (Přijmout / Odmítnout); gtag.js se načte až po souhlasu. Odkazy „Cookies“ v patičce (`#nastaveni-cookies`) lištu znovu otevřou.
+- Po každém přegenerování stránek spustit `python3 tools/consent_inject.py` (vloží `<script src="/consent.js">` do všech HTML; idempotentní).
